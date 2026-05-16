@@ -1,0 +1,13 @@
+{
+  "name": "superpower_demo",
+  "version": "0.1.0",
+  "description": "Minimal TODO API demo target for /superpower workshop section",
+  "type": "module",
+  "scripts": {
+    "start": "bun server.js",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
