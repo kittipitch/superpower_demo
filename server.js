@@ -24,12 +24,25 @@ app.post("/todos", (req, res) => {
   res.status(201).json(todo);
 });
 
-// DELETE /todos/:id - NOT IMPLEMENTED
-// This is the missing feature that /superpower will add.
+app.delete("/todos/:id", (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    return res.status(404).json({ error: "todo not found" });
+  }
+  const index = todos.findIndex((t) => t.id === id);
+  if (index === -1) {
+    return res.status(404).json({ error: "todo not found" });
+  }
+  const [removed] = todos.splice(index, 1);
+  res.json(removed);
+});
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-  console.log(`superpower_demo listening on http://localhost:${PORT}`);
-});
+
+if (import.meta.main) {
+  app.listen(PORT, () => {
+    console.log(`superpower_demo listening on http://localhost:${PORT}`);
+  });
+}
 
 export default app;
